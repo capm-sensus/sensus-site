@@ -402,3 +402,5 @@
   .ftab-panel .shot-video { aspect-ratio: 16 / 10; box-shadow: 0 12px 32px rgba(var(--navy-rgb), .18); }
   /* Opened from disk: videos open on YouTube instead of playing in the page */
   .video .yt-note { position: absolute; top: var(--s2); right: var(--s2); z-index: 1; font-size: 12px; color: var(--white); background: rgba(var(--deep-rgb), .6); border: 1px solid rgba(255,255,255,.3); padding: 4px 10px; border-radius: var(--radius-pill); backdrop-filter: blur(4px); }
+  /* Feature-tab visuals share the video's 16:9 shape, so the video poster isn't cropped */
+  .ftab-panel img.shot, .ftab-panel .shot-video, .shot-slot { aspect-ratio: 16 / 9; }
