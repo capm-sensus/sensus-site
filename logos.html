@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENSUS — Logo mark options</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=50">
+<script src="themes.js?v=5"></script>
+<script src="fonts.js?v=2"></script>
+<script src="logo.js?v=4"></script>
+<style>
+  .marks { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); padding-bottom: var(--s6); }
+  .mk { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+  .mk.current { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .mk-bar { background: rgb(var(--deep-rgb)); color: #fff; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .mk-bar .logo { font-size: 20px; }
+  .mk-big { background: var(--navy); display: flex; align-items: center; justify-content: center; gap: 28px; padding: 28px; }
+  .mk-big .logo-mark { width: 120px; height: 120px; }
+  .mk-big .small-mark .logo-mark { width: 18px; height: 18px; }
+  .mk-meta { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; gap: 12px; }
+  .mk-meta .btn { white-space: nowrap; }
+  @media (max-width: 960px) { .marks { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-no-logo-menu="1">
+<div class="guide-bar"><div class="wrap"><span>Logo mark options</span><span><a href="index.html">← Back to homepage</a></span></div></div>
+<div class="wrap" style="padding-top: var(--s5)">
+  <span class="eyebrow">Brand</span>
+  <h2 style="margin: var(--s1) 0 var(--s2)">The compass mark, styled seven ways</h2>
+  <p class="small" style="max-width: 700px; margin-bottom: var(--s4)">Each card shows the mark next to the wordmark as it appears in the top-left of the site, plus a large and a tiny (favicon-size) version. Colours follow the site version you’re viewing. Click <b>Use this mark</b> to put it on every page.</p>
+  <div class="marks" id="marks"></div>
+</div>
+<script>
+  const { MARKS, markHTML, current } = window.SENSUS_LOGO;
+  const box = document.getElementById('marks');
+  Object.entries(MARKS).forEach(([k, m]) => {
+    if (k === 'none') return;
+    const el = document.createElement('article');
+    el.className = 'mk' + (k === current ? ' current' : '');
+    el.innerHTML = `<div class="mk-bar"><span class="logo" data-static>${markHTML(k)}SENSUS</span><span class="btn btn-light" style="padding:6px 14px;font-size:12px">Request a demo →</span></div>
+      <div class="mk-big">${markHTML(k)}<span class="small-mark">${markHTML(k)}</span></div>
+      <div class="mk-meta"><b style="font-size:14px">${m.name}</b><a class="btn btn-primary" href="index.html?logo=${k}">Use this mark</a></div>`;
+    box.appendChild(el);
+  });
+</script>
+</body>
+</html>

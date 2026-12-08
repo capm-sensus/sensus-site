@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team — SENSUS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=50">
+<script src="themes.js?v=5"></script>
+<script src="fonts.js?v=2"></script>
+<script src="menu.js?v=2" defer></script>
+<script src="logo.js?v=4"></script>
+<script src="header.js?v=1" defer></script>
+<style>
+  .hero.team-hero { min-height: 480px; }
+  .people { display: grid; gap: var(--s4); }
+  .people.two { grid-template-columns: repeat(2, 1fr); }
+  .people.three { grid-template-columns: repeat(3, 1fr); }
+  .person { display: grid; gap: var(--s3); align-content: start; padding-top: var(--s3); border-top: 1px solid var(--line); }
+  .portrait { width: 100%; aspect-ratio: 1; border-radius: var(--radius); object-fit: cover; background: var(--mist); filter: saturate(.85); }
+  .people.two .portrait { max-width: 340px; }     /* founders: larger */
+  .people.three .portrait { max-width: 230px; }   /* core team */
+  .people.two .person h3 { font-size: 24px; }
+  .facts { grid-template-columns: repeat(3, 1fr); }
+  .role { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--gold); margin-bottom: 6px; display: block; }
+  .person h3 { margin-bottom: var(--s1); }
+  .section-head { margin-bottom: var(--s4); }
+  @media (max-width: 860px) { .people.two, .people.three, .facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="guide-bar"><div class="wrap"><span>SENSUS · Team</span><span><a href="index.html">← Back to homepage</a></span></div></div>
+
+<header class="hero team-hero">
+  <div class="site-header"><div class="wrap nav">
+    <a class="logo" href="index.html">SENSUS</a>
+    <ul><li class="has-menu"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="industries-menu">Industries <span class="chev">▾</span></button><div class="menu" id="industries-menu"><a href="industry-legal.html">Legal</a><a href="industry-finance.html">Finance</a><a href="industry-real-estate.html">Real estate</a><a href="industry-hr.html">HR</a><a class="menu-all" href="index.html#industries">All industries →</a></div></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#why">Why Sensus</a></li><li><a href="team.html" aria-current="page">Team</a></li></ul>
+    <a class="btn btn-light" href="mailto:hello@sensus.today?subject=Sensus%20demo%20request">Request a demo →</a>
+  </div></div>
+  <div class="wrap hero-body">
+    <span class="eyebrow">The people</span>
+    <h1>A small team across intelligence, markets, and engineering.</h1>
+    <p>Working on one problem: turning the world’s noise into evidence you can act on.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">How we work</span><h2 style="margin-top: var(--s1); max-width: 760px">AI-native from day one, and a team that has shipped together for years.</h2></div>
+    <div class="how plain facts">
+      <div><span class="num">01</span><h3>Completely AI-native</h3><p class="small">AI isn’t bolted on. It runs through how we research, design, build and ship, which is how a small team moves this fast.</p></div>
+      <div><span class="num">02</span><h3>Years of working together</h3><p class="small">Our senior team has spent many years building complex AI systems together across multiple companies.</p></div>
+      <div><span class="num">03</span><h3>A history of shipping</h3><p class="small">We’ve taken products from idea to production many times before. Sensus is the next one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 0">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Founders</span><h2 style="margin-top: var(--s1)">Where it started.</h2></div>
+    <div class="people two">
+      <article class="person">
+        <img class="portrait" src="images/team/aidin-eslami.jpg" alt="Aidin Eslami">
+        <div>
+          <span class="role">Founder · CEO · CTO</span>
+          <h3>Aidin Eslami</h3>
+          <p class="small">Systems architect and former BBC Persian correspondent. His experience with information bias inspired him to build Sensus to help people make better-informed decisions.</p>
+        </div>
+      </article>
+      <article class="person">
+        <img class="portrait" src="images/team/capm-petersen.png" alt="Capm Petersen">
+        <div>
+          <span class="role">Founder · President</span>
+          <h3>Capm Petersen</h3>
+          <p class="small">Decades of experience building intelligent, interoperable systems, developing international standards and leading product innovation with major global organizations.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 0">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Co-founders</span><h2 style="margin-top: var(--s1)">The core team.</h2></div>
+    <div class="people three">
+      <article class="person">
+        <img class="portrait" src="images/team/mo-safder.jpg" alt="Mo Safder">
+        <div><span class="role">Co-founder · Engineering</span><h3>Mo Safder</h3><p class="small">Back-end and full-stack engineer with decades of experience designing, building and running production systems.</p></div>
+      </article>
+      <article class="person">
+        <img class="portrait" src="images/team/lior-saar.jpg" alt="Lior Saar">
+        <div><span class="role">Co-founder · Engineering</span><h3>Lior Saar</h3><p class="small">Back-end and full-stack engineer with decades of experience taking products from first prototype to scale.</p></div>
+      </article>
+      <article class="person">
+        <img class="portrait" src="images/team/stephane-fellah.png" alt="Stephane Fellah">
+        <div>
+          <span class="role">Co-founder · Chief Knowledge Scientist</span>
+          <h3>Stephane Fellah</h3>
+          <p class="small">Three decades in semantic systems and ontology engineering. Built geospatial intelligence for government agencies, shapes the W3C, OGC and Spatial Web standards, and authored the Legal Document Structure Ontology.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="card dark" style="min-height: 0; flex-direction: row; align-items: center; gap: var(--s4)">
+      <h3 style="max-width: 560px">Want to join our team?</h3>
+      <a class="btn btn-light" href="mailto:hello@sensus.today?subject=Working%20at%20Sensus">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 SENSUS Intelligence, Inc.</span><span><a href="industry-legal.html">Legal</a> · <a href="industry-finance.html">Finance</a> · <a href="industry-real-estate.html">Real estate</a> · <a href="industry-hr.html">HR</a></span><span><a href="team.html">Team</a> · Privacy · Terms · <a href="mailto:hello@sensus.today">hello@sensus.today</a></span></div></footer>
+
+</body>
+</html>

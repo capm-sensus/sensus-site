@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENSUS — Versions</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=50">
+<script src="themes.js?v=5"></script>
+<style>
+  .versions { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); padding-bottom: var(--s6); }
+  .ver { border: 1px solid #E2E6EC; border-radius: 10px; overflow: hidden; background: #fff; }
+  .ver.current { outline: 2px solid #B8935A; outline-offset: 3px; }
+  .frame { position: relative; width: 100%; aspect-ratio: 1440 / 900; overflow: hidden; background: #eee; }
+  .frame iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .ver-meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; }
+  .swatches-mini { display: flex; gap: 6px; margin-top: 8px; }
+  .swatches-mini i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0,0,0,.08); }
+  .ver .btn { white-space: nowrap; background: #0F2240; color: #fff; }
+  @media (max-width: 960px) { .versions { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-no-theme-menu="1">
+<div class="guide-bar"><div class="wrap"><span>Site versions · live previews of the homepage</span><span><a href="index.html">← Back to homepage</a></span></div></div>
+<div class="wrap" style="padding-top: var(--s5)">
+  <span class="eyebrow" style="color:#B8935A">Versions</span>
+  <h2 style="margin: 8px 0 16px">Six directions for the homepage</h2>
+  <p class="small" style="max-width: 680px; margin-bottom: var(--s4)">Same content and layout, different hero and colour theme. Each preview below is the real homepage. Click <b>Use this version</b> to switch the whole site to it, then browse the industry pages too. The gold outline marks the version the site is using now.</p>
+  <div class="versions" id="versions"></div>
+</div>
+<script>
+  const SW = {
+    classic:  ['#0F2240', '#B8935A', '#EFE4D2', '#F3F5F8'],
+    spectrum: ['#1E1A4D', '#E8964A', '#2FA4D9', '#D6456F'],
+    ember:    ['#2A1030', '#E8864A', '#FBE1CF', '#F8F4F3'],
+    skyline:  ['#0F2A3D', '#3FB8AF', '#D3EFEC', '#F1F6F7'],
+    convergence: ['#13262E', '#6FAE98', '#5F8FA8', '#DCEDE6'],
+    beacon:   ['#0C2A36', '#1FB2DB', '#CFF0FA', '#F1F7F9']
+  };
+  const { THEMES, current } = window.SENSUS_THEMES;
+  const box = document.getElementById('versions');
+  Object.entries(THEMES).forEach(([key, t]) => {
+    const el = document.createElement('article');
+    el.className = 'ver' + (key === current ? ' current' : '');
+    el.innerHTML = `<div class="frame"><iframe src="index.html?theme=${key}" loading="lazy" title="${t.name} preview" tabindex="-1"></iframe></div>
+      <div class="ver-meta"><div><b>${t.name}</b><br><span class="small">${t.note}</span>
+      <div class="swatches-mini">${SW[key].map(c => `<i style="background:${c}"></i>`).join('')}</div></div>
+      <a class="btn" href="index.html?theme=${key}">Use this version</a></div>`;
+    box.appendChild(el);
+  });
+  const fit = () => document.querySelectorAll('.frame').forEach(f => f.querySelector('iframe').style.transform = `scale(${f.clientWidth / 1440})`);
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

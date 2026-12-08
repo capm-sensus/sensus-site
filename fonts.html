@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENSUS — Heading font options</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=50">
+<script src="themes.js?v=5"></script>
+<script src="fonts.js?v=2"></script>
+<style>
+  .options { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); padding-bottom: var(--s6); }
+  .opt { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+  .opt.current { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .opt-hero { background: var(--navy); color: var(--white); padding: 80px var(--s4) var(--s4); min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
+  .opt-hero .logo { position: absolute; top: var(--s3); left: var(--s4); font-size: 18px; }
+  .opt-hero h1 { font-size: 46px; margin: var(--s1) 0 var(--s2); max-width: 460px; }
+  .opt-hero p { font-size: 14px; opacity: .8; max-width: 400px; margin-bottom: var(--s3); }
+  .opt-body { padding: var(--s3) var(--s4) var(--s4); }
+  .opt-body h2 { font-size: 28px; margin-bottom: var(--s1); }
+  .opt-body h3 { margin-bottom: var(--s2); }
+  .opt-meta .btn { white-space: nowrap; }
+  .opt-meta { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: var(--s2); margin-top: var(--s2); gap: var(--s2); }
+  @media (max-width: 960px) { .options { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-no-font-menu="1">
+<div class="guide-bar"><div class="wrap"><span>Heading font options · body text stays Inter</span><span><a href="index.html">← Back to homepage</a></span></div></div>
+
+<div class="wrap" style="padding-top: var(--s5)">
+  <span class="eyebrow">Typography</span>
+  <h2 style="margin: var(--s1) 0 var(--s2); font-family: Inter; font-weight: 300">Bolder heading fonts to compare</h2>
+  <p class="small" style="max-width: 680px; margin-bottom: var(--s4)">Each card shows the same hero, section heading and card title in one font. Headings change; body text, buttons and labels stay in Inter so the site stays easy to read. Click <b>Try on the site</b> to switch every page to that font, then browse around. The gold outline marks the font the site is using now.</p>
+  <div class="options" id="options"></div>
+</div>
+
+<script>
+  const { FONTS, load, current } = window.SENSUS_FONTS;
+  const box = document.getElementById('options');
+  Object.entries(FONTS).forEach(([key, f]) => {
+    load(key);
+    const fam = f.family.replace(/"/g, "'");
+    const st = (w) => `font-family:${fam}, Inter, sans-serif; font-weight:${w}; letter-spacing:${f.track}`;
+    const el = document.createElement('article');
+    el.className = 'opt' + (key === current ? ' current' : '');
+    el.innerHTML = `
+      <div class="opt-hero">
+        <span class="logo" style="${st(700)}">SENSUS</span>
+        <span class="eyebrow">Enterprise signal intelligence</span>
+        <h1 style="${st(f.w[0])}">Make faster, better decisions.</h1>
+        <p>SENSUS reads what the world is saying. Ask it for the fact, the pattern, or the probability.</p>
+        <span><a class="btn btn-light" href="mailto:hello@sensus.today?subject=Sensus%20demo%20request">Request a demo →</a></span>
+      </div>
+      <div class="opt-body">
+        <h2 style="${st(f.w[1])}">Built for teams who make quick decisions.</h2>
+        <h3 style="${st(f.w[2])}">Find the next matter first</h3>
+        <p class="small">Spot emerging matters and client risks before competitors do.</p>
+        <div class="opt-meta">
+          <div><b style="font-size:14px">${f.name}</b><br><span class="small">${f.note}</span></div>
+          <a class="btn btn-primary" href="index.html?font=${key}">Try on the site</a>
+        </div>
+      </div>`;
+    box.appendChild(el);
+  });
+</script>
+</body>
+</html>
