@@ -24,7 +24,7 @@
 
   const MARKS = {
     twotone:  { name: 'Two-tone (white + accent)' },
-    original: { name: 'Original (full colour)' },
+    original: { name: 'Original (full colour, default)' },
     flat:     { name: 'Flat colour' },
     white:    { name: 'Solid white' },
     accent:   { name: 'Solid accent colour' },
@@ -33,8 +33,8 @@
   };
   const param = new URLSearchParams(location.search).get('logo');
   const inFrame = window.top !== window;
-  if (param && MARKS[param] && !inFrame) localStorage.setItem('logoMark', param);
-  let current = (param && MARKS[param]) ? param : (localStorage.getItem('logoMark') || 'twotone');
+  if (param && MARKS[param] && !inFrame) localStorage.setItem('logoMarkV2', param);
+  let current = (param && MARKS[param]) ? param : (localStorage.getItem('logoMarkV2') || 'original');
 
   function markHTML(key) {
     if (key === 'none') return '';
@@ -42,7 +42,7 @@
     return `<span class="logo-mark mark-${key}">${starSVG()}</span>`;
   }
   function render(key) {
-    current = MARKS[key] ? key : 'twotone';
+    current = MARKS[key] ? key : 'original';
     document.querySelectorAll('.logo:not([data-static])').forEach(a => {
       a.querySelector('.logo-mark')?.remove();
       a.insertAdjacentHTML('afterbegin', markHTML(current));
@@ -58,7 +58,7 @@
     label.textContent = 'Mark: ';
     const sel = document.createElement('select');
     Object.entries(MARKS).forEach(([k, m]) => { const o = new Option(m.name, k); if (k === current) o.selected = true; sel.add(o); });
-    sel.addEventListener('change', () => { localStorage.setItem('logoMark', sel.value); render(sel.value); });
+    sel.addEventListener('change', () => { localStorage.setItem('logoMarkV2', sel.value); render(sel.value); });
     label.appendChild(sel);
     const link = document.createElement('a'); link.href = 'logos.html'; link.textContent = '↗'; link.title = 'Compare logo marks'; link.style.marginLeft = '6px'; link.style.color = 'var(--navy)';
     label.appendChild(link);
