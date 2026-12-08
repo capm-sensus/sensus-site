@@ -407,3 +407,8 @@
   /* Three-column numbered rows (use cases, what you receive): stack on small screens */
   .how.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 860px) { .how.three { grid-template-columns: 1fr; } }
+  /* Two videos side by side with captions (industry pages) */
+  .video-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+  .video-item figcaption { margin-top: var(--s2); }
+  .video-item h3 { margin-bottom: 6px; }
+  @media (max-width: 860px) { .video-pair { grid-template-columns: 1fr; } }
