@@ -457,3 +457,7 @@
 /* Header button stays on one line on small phones */
 .site-header .btn { white-space: nowrap; }
 @media (max-width: 400px) { .site-header .btn { padding-left: 16px; padding-right: 16px; font-size: 14px; } }
+
+/* Small line under hero buttons (Legal: link to the Aperture site) */
+.hero-body p.hero-note { margin: var(--s3) 0 0; opacity: .8; }
+.hero-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
