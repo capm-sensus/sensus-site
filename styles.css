@@ -453,3 +453,7 @@
 .btn-outline-dark:hover { background: rgba(255,255,255,.1); }
 .btn-outline-dark svg { flex: none; fill: currentColor; }
 .btn-outline-dark svg * { fill: currentColor; }
+
+/* Header button stays on one line on small phones */
+.site-header .btn { white-space: nowrap; }
+@media (max-width: 400px) { .site-header .btn { padding-left: 16px; padding-right: 16px; font-size: 14px; } }
