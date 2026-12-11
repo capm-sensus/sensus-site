@@ -434,3 +434,9 @@
   .hero.hero-home:not(.short) .hero-body { grid-template-columns: 1fr; }
   .hero-home .hero-actions { justify-content: flex-start; }
 }
+
+/* Section heads stack on small screens: title first, side text underneath */
+@media (max-width: 860px) {
+  .how-head, .cases-head { flex-direction: column; align-items: flex-start; gap: var(--s2); }
+  .how-head > p, .how-head > .small { max-width: none !important; }
+}
