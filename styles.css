@@ -476,3 +476,10 @@
   .portal-card { grid-template-columns: 1fr; padding: var(--s4) var(--s3); }
   .portal-action { align-items: flex-start; }
 }
+
+/* Legal: version 2 (coming next) introduction */
+.v2-intro { padding-bottom: 0; }
+.v2-head { border-top: 1px solid var(--line); padding-top: var(--s5); max-width: 760px; }
+.v2-head h2 { margin: var(--s1) 0 var(--s2); }
+.portal-badge.v2 { border-style: dashed; }
+.v2-body { padding-top: var(--s5); }
