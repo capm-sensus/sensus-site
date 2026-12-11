@@ -483,3 +483,5 @@
 .v2-head h2 { margin: var(--s1) 0 var(--s2); }
 .portal-badge.v2 { border-style: dashed; }
 .v2-body { padding-top: var(--s5); }
+.v2-head p + p { margin-top: var(--s2); }
+.hero-body p + p { margin-top: calc(-1 * var(--s2)); }
