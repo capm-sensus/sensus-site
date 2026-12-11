@@ -447,3 +447,9 @@
   .how.five > div { min-height: 0; }
   .how.five > div > svg { margin-top: var(--s3); }
 }
+
+/* Dark button with white outline, text and icon (homepage hero) */
+.btn-outline-dark { background: rgb(var(--deep-rgb)); color: var(--white); border: 1.5px solid var(--white); }
+.btn-outline-dark:hover { background: rgba(255,255,255,.1); }
+.btn-outline-dark svg { flex: none; fill: currentColor; }
+.btn-outline-dark svg * { fill: currentColor; }
