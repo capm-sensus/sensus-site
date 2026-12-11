@@ -440,3 +440,10 @@
   .how-head, .cases-head { flex-direction: column; align-items: flex-start; gap: var(--s2); }
   .how-head > p, .how-head > .small { max-width: none !important; }
 }
+
+/* Intelligence loop: icons centred in each stage */
+.how.five > div > svg { align-self: center; }
+@media (max-width: 860px) {
+  .how.five > div { min-height: 0; }
+  .how.five > div > svg { margin-top: var(--s3); }
+}
