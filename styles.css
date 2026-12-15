@@ -488,6 +488,6 @@
 /* Homepage headline: 20% smaller than the other page headlines */
 .hero-home h1 { font-size: clamp(32px, 4.8vw, 54.4px); line-height: 1.1; }
 .hero-home h1 .hl { display: block; font-style: italic; color: #BFEAD9; }   /* second sentence: own line, italic, mint */
-/* Signal orange: one small accent per dark header. Use --orange-ink for text on white (5:1). */
-:root { --orange: #FF9D4D; --orange-ink: #B4530F; }
-html[data-theme] .hero.hero-home .eyebrow { color: var(--orange); }
+/* Bronze: one small accent per dark header. Use --bronze-ink for text on white (5:1). */
+:root { --bronze: #D0905A; --bronze-ink: #8A5A2B; }
+html[data-theme] .hero.hero-home .eyebrow { color: var(--bronze); }
