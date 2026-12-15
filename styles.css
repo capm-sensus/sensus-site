@@ -485,3 +485,6 @@
 .v2-body { padding-top: var(--s5); }
 .v2-head p + p { margin-top: var(--s2); }
 .hero-body p + p { margin-top: calc(-1 * var(--s2)); }
+/* Homepage headline: 20% smaller than the other page headlines */
+.hero-home h1 { font-size: clamp(32px, 4.8vw, 54.4px); line-height: 1.1; }
+.hero-home h1 .hl { display: block; }   /* second sentence on its own line */
