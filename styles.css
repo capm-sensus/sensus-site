@@ -487,4 +487,4 @@
 .hero-body p + p { margin-top: calc(-1 * var(--s2)); }
 /* Homepage headline: 20% smaller than the other page headlines */
 .hero-home h1 { font-size: clamp(32px, 4.8vw, 54.4px); line-height: 1.1; }
-.hero-home h1 .hl { display: block; }   /* second sentence on its own line */
+.hero-home h1 .hl { display: block; font-style: italic; color: #BFEAD9; }   /* second sentence: own line, italic, mint */

@@ -9,7 +9,7 @@
     'sora':          { name: 'Sora Semibold',         family: '"Sora"',              gf: 'Sora:wght@500;600;700',              w: [600, 600, 600], track: '-.035em', note: 'Wide geometric shapes. Distinctive, a little futuristic.' },
     'space-grotesk': { name: 'Space Grotesk Bold',    family: '"Space Grotesk"',     gf: 'Space+Grotesk:wght@500;600;700',     w: [700, 600, 600], track: '-.035em', note: 'Technical character with quirky details. Most "engineered".' },
     'archivo':       { name: 'Archivo Extra Bold',    family: '"Archivo"',           gf: 'Archivo:wght@600;700;800',           w: [800, 700, 700], track: '-.025em', note: 'Strong grotesk, newspaper-like authority. The boldest option.' },
-    'dm-sans':       { name: 'DM Sans Bold (default)',        family: '"DM Sans"',           gf: 'DM+Sans:opsz,wght@9..40,600;9..40,700', w: [700, 700, 600], track: '-.04em', note: 'Clean and compact. Bold without shouting.' }
+    'dm-sans':       { name: 'DM Sans Bold (default)',        family: '"DM Sans"',           gf: 'DM+Sans:ital,opsz,wght@0,9..40,600;0,9..40,700;1,9..40,700', w: [700, 700, 600], track: '-.04em', note: 'Clean and compact. Bold without shouting.' }
   };
   const DEFAULT = 'dm-sans';
 
