@@ -498,7 +498,10 @@ html[data-theme] .hero.hero-home .eyebrow { color: var(--bronze); }
 /* Finance page: full-width divider above each use case, text kept to a readable width */
 .v2-head.full { max-width: none; }
 .v2-head.full > * { max-width: 760px; }
-/* Use case intros: two paragraphs side by side */
-.v2-head.full > .v2-cols { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); margin-top: var(--s3); }
-.v2-head .v2-cols p + p { margin-top: 0; }
-@media (max-width: 860px) { .v2-head.full > .v2-cols { grid-template-columns: 1fr; gap: var(--s2); } }
+/* Use case intros: title on the left, text on the right */
+.v2-head.v2-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s5); align-items: start; }
+.v2-head.v2-split > * { max-width: none; }
+.v2-split .v2-title h2 { margin: var(--s1) 0 var(--s2); }
+.v2-split .v2-text { padding-top: 28px; }
+.v2-split .v2-text p + p { margin-top: var(--s2); }
+@media (max-width: 860px) { .v2-head.v2-split { grid-template-columns: 1fr; gap: var(--s2); } .v2-split .v2-text { padding-top: 0; } }
