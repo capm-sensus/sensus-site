@@ -501,7 +501,11 @@ html[data-theme] .hero.hero-home .eyebrow { color: var(--bronze); }
 /* Use case intros: same stacked layout as "What you receive" */
 .v2-head.full h2 { margin-bottom: 0; }
 /* Finance: private equity questions + "what makes Sensus different" line */
-ol.pe-questions { padding-left: 1.3em; display: grid; gap: 4px; }
-ol.pe-questions li { padding-left: 4px; }
+ol.pe-questions { list-style: none; counter-reset: peq; padding: 0; margin: var(--s3) 0 var(--s1); display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.v2-head.full > ol.pe-questions { max-width: none; }
+ol.pe-questions li { counter-increment: peq; position: relative; background: #F3F8F6; border: 1px solid #D5E6DF; border-top: 3px solid #367861; border-radius: 10px; padding: 20px 20px 24px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.3; color: var(--ink, #0A161B); }
+ol.pe-questions li::before { content: "0" counter(peq); display: block; margin-bottom: 12px; font-family: Inter, sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .08em; color: #367861; }
+@media (max-width: 1000px) { ol.pe-questions { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { ol.pe-questions { grid-template-columns: 1fr; } }
 .differ-line { margin-top: var(--s5); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; color: var(--ink, #0A161B); letter-spacing: -0.01em; }
 .differ-line span { font-style: italic; color: #367861; }
