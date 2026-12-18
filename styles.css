@@ -491,3 +491,10 @@
 /* Bronze: one small accent per dark header. Use --bronze-ink for text on white (5:1). */
 :root { --bronze: #D0905A; --bronze-ink: #8A5A2B; }
 html[data-theme] .hero.hero-home .eyebrow { color: var(--bronze); }
+/* Three-column grids with a second row: start each row flush left, with a line between rows */
+.how.three > div:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+.how.three > div:nth-child(n+4) { border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .how.three > div:nth-child(n+4) { border-top: 0; } }
+/* Finance page: full-width divider above each use case, text kept to a readable width */
+.v2-head.full { max-width: none; }
+.v2-head.full > * { max-width: 760px; }
